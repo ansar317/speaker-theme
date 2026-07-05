@@ -1,0 +1,300 @@
+/*
+Theme Name: Speaker Directory Starter
+Author: Ansar
+Description: Custom theme for the Speaker Directory practical test.
+Version: 1.0.0
+*/
+
+/* ------------------------------------------------------------------------
+   Design tokens
+   Palette/typography approximate an international-forum aesthetic:
+   deep navy + warm gold accent, generous whitespace, clean sans-serif.
+   Swap the variables below after your own 5-minute pass over af.net.
+---------------------------------------------------------------------- */
+:root {
+	--sd-navy: #0b2545;
+	--sd-navy-light: #13365f;
+	--sd-gold: #c9a24b;
+	--sd-bg: #f7f8fa;
+	--sd-white: #ffffff;
+	--sd-text: #1f2733;
+	--sd-text-muted: #5b6472;
+	--sd-border: #e4e7ec;
+	--sd-radius: 14px;
+	--sd-shadow: 0 4px 16px rgba(11, 37, 69, 0.08);
+	--sd-shadow-hover: 0 12px 28px rgba(11, 37, 69, 0.16);
+	--sd-font-heading: 'Poppins', sans-serif;
+	--sd-font-body: 'Source Sans 3', sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: var(--sd-font-body);
+	color: var(--sd-text);
+	background: var(--sd-bg);
+	line-height: 1.6;
+}
+
+.sd-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+/* ---------------- Header ---------------- */
+.sd-site-header {
+	background: var(--sd-navy);
+}
+.sd-site-header__inner {
+	padding: 20px 24px;
+}
+.sd-site-header__logo {
+	color: var(--sd-white);
+	font-family: var(--sd-font-heading);
+	font-weight: 600;
+	text-decoration: none;
+	font-size: 1.25rem;
+	letter-spacing: 0.02em;
+}
+
+/* ---------------- Hero ---------------- */
+.sd-hero {
+	background: linear-gradient(135deg, var(--sd-navy) 0%, var(--sd-navy-light) 100%);
+	color: var(--sd-white);
+	padding: 64px 0 56px;
+	text-align: center;
+}
+.sd-hero__eyebrow {
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	font-size: 0.8rem;
+	color: var(--sd-gold);
+	font-weight: 600;
+	margin: 0 0 12px;
+}
+.sd-hero__title {
+	font-family: var(--sd-font-heading);
+	font-weight: 700;
+	font-size: clamp(2rem, 4vw, 2.75rem);
+	margin: 0 0 12px;
+}
+.sd-hero__subtitle {
+	color: rgba(255, 255, 255, 0.75);
+	margin: 0;
+	font-size: 1.05rem;
+}
+
+/* ---------------- Filter bar ---------------- */
+.sd-directory {
+	padding: 48px 0 80px;
+}
+.sd-filter-bar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 36px;
+	flex-wrap: wrap;
+}
+.sd-filter-bar__label {
+	font-weight: 600;
+	font-family: var(--sd-font-heading);
+	color: var(--sd-navy);
+}
+.sd-filter-bar__select {
+	padding: 10px 16px;
+	border-radius: 10px;
+	border: 1px solid var(--sd-border);
+	background: var(--sd-white);
+	font-family: var(--sd-font-body);
+	font-size: 0.95rem;
+	color: var(--sd-text);
+	min-width: 240px;
+	cursor: pointer;
+}
+.sd-filter-bar__select:focus {
+	outline: 2px solid var(--sd-gold);
+	outline-offset: 1px;
+}
+
+/* ---------------- Card grid ---------------- */
+.sd-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 28px;
+}
+@media (max-width: 768px) {
+	.sd-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.sd-card {
+	background: var(--sd-white);
+	border-radius: var(--sd-radius);
+	box-shadow: var(--sd-shadow);
+	overflow: hidden;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	display: flex;
+	flex-direction: column;
+}
+.sd-card:hover {
+	transform: translateY(-6px);
+	box-shadow: var(--sd-shadow-hover);
+}
+
+.sd-card__portrait {
+	aspect-ratio: 4 / 5;
+	background: var(--sd-bg);
+	overflow: hidden;
+}
+.sd-card__portrait img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+.sd-card__portrait-placeholder {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--sd-navy);
+	color: var(--sd-gold);
+	font-family: var(--sd-font-heading);
+	font-size: 3rem;
+	font-weight: 600;
+}
+
+.sd-card__body {
+	padding: 20px 22px 24px;
+}
+.sd-card__name {
+	font-family: var(--sd-font-heading);
+	font-size: 1.1rem;
+	font-weight: 600;
+	color: var(--sd-navy);
+	margin: 0 0 4px;
+}
+.sd-card__title {
+	margin: 0 0 2px;
+	font-size: 0.92rem;
+	color: var(--sd-text);
+}
+.sd-card__org {
+	margin: 0 0 16px;
+	font-size: 0.88rem;
+	color: var(--sd-text-muted);
+}
+.sd-card__book-btn {
+	width: 100%;
+	padding: 10px 14px;
+	border-radius: 8px;
+	border: 1.5px solid var(--sd-gold);
+	background: transparent;
+	color: var(--sd-navy);
+	font-family: var(--sd-font-body);
+	font-weight: 600;
+	font-size: 0.9rem;
+	cursor: pointer;
+	transition: background 0.2s ease, color 0.2s ease;
+}
+.sd-card__book-btn:hover {
+	background: var(--sd-gold);
+	color: var(--sd-navy);
+}
+
+.sd-empty {
+	text-align: center;
+	color: var(--sd-text-muted);
+	padding: 48px 0;
+}
+
+/* ---------------- Booking modal ---------------- */
+.sd-modal {
+	position: fixed;
+	inset: 0;
+	display: none;
+	z-index: 1000;
+}
+.sd-modal.is-open {
+	display: block;
+}
+.sd-modal__backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(11, 37, 69, 0.55);
+}
+.sd-modal__panel {
+	position: relative;
+	max-width: 420px;
+	margin: 10vh auto 0;
+	background: var(--sd-white);
+	border-radius: var(--sd-radius);
+	padding: 32px;
+	box-shadow: var(--sd-shadow-hover);
+}
+.sd-modal__close {
+	position: absolute;
+	top: 16px;
+	right: 18px;
+	background: none;
+	border: none;
+	font-size: 1.4rem;
+	line-height: 1;
+	cursor: pointer;
+	color: var(--sd-text-muted);
+}
+.sd-modal__panel h2 {
+	font-family: var(--sd-font-heading);
+	color: var(--sd-navy);
+	font-size: 1.2rem;
+	margin: 0 0 20px;
+}
+#sd-booking-form label {
+	display: block;
+	font-weight: 600;
+	font-size: 0.88rem;
+	margin: 14px 0 6px;
+	color: var(--sd-text);
+}
+#sd-booking-form input {
+	width: 100%;
+	padding: 10px 12px;
+	border-radius: 8px;
+	border: 1px solid var(--sd-border);
+	font-size: 0.95rem;
+}
+.sd-modal__submit {
+	margin-top: 22px;
+	width: 100%;
+	padding: 12px;
+	border: none;
+	border-radius: 8px;
+	background: var(--sd-navy);
+	color: var(--sd-white);
+	font-weight: 600;
+	cursor: pointer;
+}
+.sd-modal__submit:hover {
+	background: var(--sd-navy-light);
+}
+.sd-modal__feedback {
+	margin-top: 12px;
+	font-size: 0.88rem;
+}
+.sd-modal__feedback.is-success { color: #1a7f37; }
+.sd-modal__feedback.is-error { color: #c0392b; }
+
+/* ---------------- Footer ---------------- */
+.sd-site-footer {
+	background: var(--sd-navy);
+	color: rgba(255, 255, 255, 0.7);
+	text-align: center;
+	padding: 24px 0;
+	font-size: 0.85rem;
+}
